@@ -655,3 +655,73 @@ Contiguous excerpt from a Roll Call Factba.se transcript turn explicitly labeled
 Type: news_report; assessment: unverified-claim; checked: 2026-11-21T20:35:22.451298+00:00.
 
 Direct quotation explicitly attributed to Donald Trump in a publisher article paragraph. The record date is article publication, not a verified time of utterance; other article context is omitted. Source matching is not independent authentication or fact checking. Automatic quote-only acceptance was authorized by the maintainer.
+
+## 1078. 2026-12-01 — manual-f6efd63d928360488e2a
+
+> We've created $25 trillion of new wealth since my election, and that's a record also.
+
+[Original source](https://rollcall.com/factbase/trump/transcript/donald-trump-vlog-the-american-economy-december-1-2026/) · [Attribution evidence](https://rollcall.com/factbase/trump/transcript/donald-trump-vlog-the-american-economy-december-1-2026/)
+
+Type: speech; assessment: unverified-claim; checked: 2026-12-04T02:26:33.746960+00:00.
+
+From the Donald Trump speaker turn at 00:00:21 in the search-indexed full transcript of the economy video released December 1; page metadata also lists November 30. The live text view returned only the page shell. Other economic claims are omitted. Source matching is not independent authentication or fact checking.
+
+## 1079. 2026-12-01 — manual-f53f15d6672441462783
+
+> The radical left stands with the serial killers, child murderers, and death row inmates.
+
+[Original source](https://rollcall.com/factbase/trump/transcript/donald-trump-vlog-california-clemency-december-1-2026/) · [Attribution evidence](https://rollcall.com/factbase/trump/transcript/donald-trump-vlog-california-clemency-december-1-2026/)
+
+Type: speech; assessment: unverified-claim; checked: 2026-12-04T02:26:33.746960+00:00.
+
+From the Donald Trump speaker turn at 00:01:21 in the search-indexed full transcript of the California clemency video released December 1; page metadata also lists November 30. The live text view returned only the page shell. This is his characterization of political opponents, not an established fact. Source matching is not independent authentication or fact checking.
+
+## 1080. 2026-12-02 — manual-55ed9392e14eb29376dd
+
+> They say George Washington, but that's a long time ago. George Washington may have.
+
+[Original source](https://rollcall.com/factbase/trump/transcript/donald-trump-remarks-peoples-house-museum-tour-white-house-replica-december-2-2026/) · [Attribution evidence](https://rollcall.com/factbase/trump/transcript/donald-trump-remarks-peoples-house-museum-tour-white-house-replica-december-2-2026/)
+
+Type: press_exchange; assessment: unverified-claim; checked: 2026-12-04T02:26:33.746960+00:00.
+
+Donald Trump speaker turn at 00:23:25 in the search-indexed full transcript of the museum tour titled December 2; page metadata also lists December 1. He is discussing whether previous presidents donated their salaries. The live text view returned only the page shell. Source matching is not independent authentication or fact checking.
+
+## 1081. 2026-11-29 — manual-6c04e055cd0cb4499f49
+
+> He did a terrible job. He deserves to lose.
+
+[Original source](https://www.youtube.com/watch?v=V7JxpNKFaKw) · [Attribution evidence](https://www.youtube.com/watch?v=V7JxpNKFaKw)
+
+Type: press_exchange; assessment: unverified-claim; checked: 2026-12-04T02:26:33.746960+00:00.
+
+Exact consecutive sentences attributed to Trump in C-SPAN's verified channel description, published November 30. He was responding on Sunday November 29 to a reporter about Pedro Sanchez's election defeat; neighboring reactions are omitted. Video description reviewed; audio was not independently transcribed. Source matching is not independent authentication or fact checking.
+
+## 1082. 2026-12-03 — manual-7e672277cbd33ffd8120
+
+> I refuse to be the Late, Great, President Herbert Hoover!
+
+[Original source](https://www.thedailybeast.com/trump-takes-swipe-at-long-dead-president-in-390-word-rant) · [Attribution evidence](https://www.thedailybeast.com/trump-takes-swipe-at-long-dead-president-in-390-word-rant)
+
+Type: news_report; assessment: unverified-claim; checked: 2026-12-04T02:26:33.746960+00:00.
+
+Direct quotation attributed to a December 3 Truth Social post in the article. The surrounding post discusses Nvidia, financial markets and his concern about a financial collapse; other sentences omitted. Source matching is not independent authentication or fact checking.
+
+## 1083. 2026-11-28 — manual-cbe156a00f85c9e0b1de
+
+> Can someone please explain to her that it's Super Intelligence, not Artificial Intelligence
+
+[Original source](https://www.theatlantic.com/newsletters/2026/12/trumps-name-change-obsession-super-intelligence/689617/) · [Attribution evidence](https://www.theatlantic.com/newsletters/2026/12/trumps-name-change-obsession-super-intelligence/689617/)
+
+Type: news_report; assessment: unverified-claim; checked: 2026-12-04T02:26:33.746960+00:00.
+
+Contiguous opening fragment of a longer sentence quoted in the search-indexed December 1 article, discussing a November 28 Truth Social post about Fox host Shannon Bream. The remainder concerns an alleged future SEC terminology requirement and is omitted. Live article retrieval was unavailable; indexed passage reviewed, with matching wording also in contemporary Washington Post and Daily Beast reporting. Source matching is not independent authentication or fact checking.
+
+## 1084. 2026-12-03 — manual-c5bc5b220f61a6d47310
+
+> I agree that Pete is a 'Bad Ass,' but actually, for the position of Secretary of War, that is exactly what I want
+
+[Original source](https://time.com/article/2026/12/03/trump-denies-pete-hegseth-defense-secretary-replacements-report/) · [Attribution evidence](https://time.com/article/2026/12/03/trump-denies-pete-hegseth-defense-secretary-replacements-report/)
+
+Type: news_report; assessment: unverified-claim; checked: 2026-12-04T02:26:33.746960+00:00.
+
+Direct quotation attributed to Trump's December 3 Truth Social defense of Pete Hegseth. Other praise and disputes about replacement candidates are omitted. Inner curly quotation marks normalized to straight single quotes; wording preserved. Source matching is not independent authentication or fact checking.

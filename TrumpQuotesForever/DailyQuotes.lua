@@ -133,6 +133,20 @@ local additions = {
     "We make the greatest submarines anywhere in the world and we're working with Australia and others on that.",
     -- 1077: public-0fdfe93f76ba1756d6f4; 2026-11-21
     "They’re just amazingly talented. Many of them could be in any of the greatest orchestras in the world,",
+    -- 1078: manual-f6efd63d928360488e2a; 2026-12-01
+    "We've created $25 trillion of new wealth since my election, and that's a record also.",
+    -- 1079: manual-f53f15d6672441462783; 2026-12-01
+    "The radical left stands with the serial killers, child murderers, and death row inmates.",
+    -- 1080: manual-55ed9392e14eb29376dd; 2026-12-02
+    "They say George Washington, but that's a long time ago. George Washington may have.",
+    -- 1081: manual-6c04e055cd0cb4499f49; 2026-11-29
+    "He did a terrible job. He deserves to lose.",
+    -- 1082: manual-7e672277cbd33ffd8120; 2026-12-03
+    "I refuse to be the Late, Great, President Herbert Hoover!",
+    -- 1083: manual-cbe156a00f85c9e0b1de; 2026-11-28
+    "Can someone please explain to her that it's Super Intelligence, not Artificial Intelligence",
+    -- 1084: manual-c5bc5b220f61a6d47310; 2026-12-03
+    "I agree that Pete is a 'Bad Ass,' but actually, for the position of Secretary of War, that is exactly what I want",
 }
 
 for _, quote in ipairs(additions) do
