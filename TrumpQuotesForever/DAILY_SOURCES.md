@@ -725,3 +725,23 @@ Contiguous opening fragment of a longer sentence quoted in the search-indexed De
 Type: news_report; assessment: unverified-claim; checked: 2026-12-04T02:26:33.746960+00:00.
 
 Direct quotation attributed to Trump's December 3 Truth Social defense of Pete Hegseth. Other praise and disputes about replacement candidates are omitted. Inner curly quotation marks normalized to straight single quotes; wording preserved. Source matching is not independent authentication or fact checking.
+
+## 1085. 2026-12-05 — public-39f9db832613ce513e1e
+
+> One of the fundamental challenges of our time is the defense of Western people, culture and heritage – the greatest legacy in human history,
+
+[Original source](https://www.theguardian.com/us-news/live/2026/dec/04/donald-trump-jensen-huang-nvidia-technology-chips-white-house-latest-news-updates) · [Attribution evidence](https://www.theguardian.com/us-news/live/2026/dec/04/donald-trump-jensen-huang-nvidia-technology-chips-white-house-latest-news-updates)
+
+Type: news_report; assessment: unverified-claim; checked: 2026-12-05T21:56:34.353550+00:00.
+
+Direct quotation explicitly attributed to Donald Trump in a publisher article paragraph. The record date is article publication, not a verified time of utterance; other article context is omitted. Source matching is not independent authentication or fact checking. Automatic quote-only acceptance was authorized by the maintainer.
+
+## 1086. 2026-12-04 — public-b6c269d8a1d317948437
+
+> What we have begun over the past 22 months is the greatest national revival since it was 'Morning again in America,'
+
+[Original source](https://www.pbs.org/newshour/politics/watch-live-trump-defends-his-foreign-policy-legacy-at-reagan-national-defense-forum) · [Attribution evidence](https://www.pbs.org/newshour/politics/watch-live-trump-defends-his-foreign-policy-legacy-at-reagan-national-defense-forum)
+
+Type: news_report; assessment: unverified-claim; checked: 2026-12-05T21:56:34.353550+00:00.
+
+Direct quotation explicitly attributed to Donald Trump in a publisher article paragraph. The record date is article publication, not a verified time of utterance; other article context is omitted. Source matching is not independent authentication or fact checking. Automatic quote-only acceptance was authorized by the maintainer.

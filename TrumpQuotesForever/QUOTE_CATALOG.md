@@ -1,4 +1,4 @@
-# All 1,084 entries — Trump Quotes Forever 0.8.7
+# All 1,086 entries — Trump Quotes Forever 0.8.7
 
 Every chat message adds `- Donald Trump`. The pool includes complete statements, short excerpts, and nickname fragments.
 
@@ -1090,3 +1090,5 @@ Accusations, opinions, jokes, and boasts are attributed remarks, not established
 1082. I refuse to be the Late, Great, President Herbert Hoover!
 1083. Can someone please explain to her that it's Super Intelligence, not Artificial Intelligence
 1084. I agree that Pete is a 'Bad Ass,' but actually, for the position of Secretary of War, that is exactly what I want
+1085. One of the fundamental challenges of our time is the defense of Western people, culture and heritage – the greatest legacy in human history,
+1086. What we have begun over the past 22 months is the greatest national revival since it was 'Morning again in America,'
