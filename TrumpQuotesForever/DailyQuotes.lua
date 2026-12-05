@@ -147,6 +147,10 @@ local additions = {
     "Can someone please explain to her that it's Super Intelligence, not Artificial Intelligence",
     -- 1084: manual-c5bc5b220f61a6d47310; 2026-12-03
     "I agree that Pete is a 'Bad Ass,' but actually, for the position of Secretary of War, that is exactly what I want",
+    -- 1085: public-39f9db832613ce513e1e; 2026-12-05
+    "One of the fundamental challenges of our time is the defense of Western people, culture and heritage – the greatest legacy in human history,",
+    -- 1086: public-b6c269d8a1d317948437; 2026-12-04
+    "What we have begun over the past 22 months is the greatest national revival since it was 'Morning again in America,'",
 }
 
 for _, quote in ipairs(additions) do
