@@ -1,5 +1,5 @@
 local _, ns = ...
-local panel, category, selectedChannel, quotePrompt
+local panel, category, selectedChannels, quotePrompt
 
 local function Label(parent, text, x, y, font, width)
     local label = parent:CreateFontString(nil, "OVERLAY", font or "GameFontNormal")
@@ -33,17 +33,17 @@ end
 function ns.ShowQuotePrompt(channel)
     if not quotePrompt then
         quotePrompt = CreateFrame("Frame", "TrumpQuotesForeverQuotePrompt", UIParent)
-        quotePrompt:SetSize(280, 80)
+        quotePrompt:SetSize(520, 100)
         quotePrompt:SetPoint("TOP", UIParent, "TOP", 0, -140)
         quotePrompt:SetFrameStrata("DIALOG")
         local background = quotePrompt:CreateTexture(nil, "BACKGROUND")
         background:SetAllPoints()
         background:SetColorTexture(0.07, 0.07, 0.07, 0.95)
-        quotePrompt.label = Label(quotePrompt, "", 20, -12, "GameFontNormal", 240)
-        quotePrompt.post = Button(quotePrompt, "Post quote", 20, -42, 120, function()
+        quotePrompt.label = Label(quotePrompt, "", 20, -12, "GameFontNormal", 480)
+        quotePrompt.post = Button(quotePrompt, "Post quote", 20, -62, 120, function()
             ns.Controller.ResolvePrompt(true)
         end)
-        quotePrompt.skip = Button(quotePrompt, "Skip", 150, -42, 75, function()
+        quotePrompt.skip = Button(quotePrompt, "Skip", 150, -62, 75, function()
             ns.Controller.ResolvePrompt(false)
         end)
     end
@@ -65,8 +65,7 @@ function ns.RefreshSettings()
         text = text .. string.format(" - next check in %d:%02d",
             math.floor(state.remaining / 60), state.remaining % 60)
     end
-    panel.status:SetText(text .. "\nSaved: " .. state.channel
-        .. (state.joined and " (joined)" or " (not joined)") .. " | "
+    panel.status:SetText(text .. "\nSaved: " .. state.summary .. " | "
         .. state.minimum .. "-" .. state.maximum .. " minutes")
     panel.start:SetEnabled(not state.blocked)
     panel.stop:SetEnabled(state.running)
@@ -74,8 +73,8 @@ end
 
 local function Fill()
     local state = ns.Controller.GetState()
-    selectedChannel = state.channel
-    UIDropDownMenu_SetText(panel.channel, selectedChannel)
+    selectedChannels = state.channels
+    UIDropDownMenu_SetText(panel.channel, table.concat(selectedChannels, ", "))
     panel.minimum:SetText(tostring(state.minimum))
     panel.maximum:SetText(tostring(state.maximum))
     panel.feedback:SetText("")
@@ -83,7 +82,7 @@ local function Fill()
 end
 
 local function Apply()
-    local ok, err = ns.Controller.Apply(selectedChannel, panel.minimum:GetText(), panel.maximum:GetText())
+    local ok, err = ns.Controller.Apply(selectedChannels, panel.minimum:GetText(), panel.maximum:GetText())
     panel.minimum:ClearFocus()
     panel.maximum:ClearFocus()
     if not ok then
@@ -109,9 +108,9 @@ function ns.InitSettings()
     panel:Hide()
     ns.SettingsPanel = panel
     Label(panel, "Trump Quotes Forever", 20, -20, "GameFontNormalLarge")
-    Label(panel, "Choose a joined chat channel and a random delay between quote prompts.",
+    Label(panel, "Choose channels and a random delay between quote prompts.",
         20, -52, "GameFontHighlight", 500)
-    Label(panel, "Chat channel", 20, -94)
+    Label(panel, "Chat channels", 20, -94)
     panel.channel = CreateFrame("Frame", "TrumpQuotesForeverChannelPicker", panel, "UIDropDownMenuTemplate")
     panel.channel:SetPoint("TOPLEFT", panel, "TOPLEFT", 4, -114)
     UIDropDownMenu_SetWidth(panel.channel, 280)
@@ -121,10 +120,23 @@ function ns.InitSettings()
             local name = entry.name
             local info = UIDropDownMenu_CreateInfo()
             info.text, info.value = name, name
-            info.checked = name == selectedChannel
+            info.isNotRadio, info.keepShownOnClick = true, true
+            info.checked = function()
+                for _, selected in ipairs(selectedChannels or {}) do
+                    if selected:lower() == name:lower() then return true end
+                end
+                return false
+            end
             info.func = function()
-                selectedChannel = name
-                UIDropDownMenu_SetText(panel.channel, name)
+                local found
+                for i, selected in ipairs(selectedChannels) do
+                    if selected:lower() == name:lower() then
+                        table.remove(selectedChannels, i); found = true; break
+                    end
+                end
+                if not found then selectedChannels[#selectedChannels + 1] = name end
+                UIDropDownMenu_SetText(panel.channel, #selectedChannels > 0
+                    and table.concat(selectedChannels, ", ") or "Select channels")
                 panel.feedback:SetText("Click Apply or Start to save changes.")
             end
             UIDropDownMenu_AddButton(info, level)
@@ -135,7 +147,7 @@ function ns.InitSettings()
             UIDropDownMenu_AddButton(info, level)
         end
     end)
-    Label(panel, "Only channels you have joined are listed. The list updates when opened.",
+    Label(panel, "Check multiple channels. Post sends the same quote to each available selection.",
         20, -158, "GameFontHighlightSmall", 500)
     Label(panel, "Minimum minutes", 20, -202)
     Label(panel, "Maximum minutes", 180, -202)
@@ -157,7 +169,7 @@ function ns.InitSettings()
     panel.status = Label(panel, "", 20, -380, "GameFontHighlight", 500)
     panel.preview = Button(panel, "Preview quote", 20, -438, 130, function() ns.Controller.Preview() end)
     panel.prepare = Button(panel, "Prepare quote", 162, -438, 130, function() ns.Controller.Prepare() end)
-    Label(panel, "Apply saves settings and starts the timer. Stop pauses it across login/reload.\nThe timer resumes after login/reload if enabled. Prepare quote fills chat; press Enter to send.",
+    Label(panel, "Apply saves settings and starts the timer. Stop pauses it across login/reload.\nThe timer resumes after login/reload if enabled. Prepare quote fills the first available selection; press Enter to send.",
         20, -480, "GameFontHighlightSmall", 500)
     panel:SetScript("OnShow", Fill)
     panel:RegisterEvent("CHANNEL_UI_UPDATE")
@@ -185,7 +197,7 @@ function ns.InitSettings()
     launcher:SetScript("OnEnter", function(self)
         GameTooltip:SetOwner(self, "ANCHOR_LEFT")
         GameTooltip:SetText("Trump Quotes Forever")
-        GameTooltip:AddLine("Click to choose a channel and timer.", 1, 1, 1)
+        GameTooltip:AddLine("Click to choose channels and timer.", 1, 1, 1)
         GameTooltip:Show()
     end)
     launcher:SetScript("OnLeave", function() GameTooltip:Hide() end)
