@@ -2,17 +2,13 @@
 
 ## Current policy
 
-The maintainer now authorizes automatic acceptance of tested quote-only additions
-and five-day publication to GitHub and CurseForge. See SCHEDULED_UPDATES.md for
-implemented scope, guardrails, required upload secret and moderation limitations.
-The multi-source bot uses automation/feed-quotes and now checks public X pages, news and speaker-labeled transcripts as described in QUOTE_SOURCE_COVERAGE.md. No paid X API is used.
-The desktop research automation is paused. The research procedure below describes
-manual source work and its separate automation/daily-quotes branch; its earlier
-blanket no-publication policy does not govern the newly authorized release jobs.
-Broader/manual research PRs still require deliberate review; only the tested multi-source
-quote-addition pipeline is automatically merged. Credits remain anonymous.
+Quotes are researched and reviewed manually. The daily GitHub collector was
+retired on December 6, 2026; there is no automatic quote acceptance. Existing
+quote ledgers and source-parser utilities remain available. See
+SCHEDULED_UPDATES.md for the separate five-day GitHub release workflow.
+Credits remain anonymous. No CurseForge publication is configured.
 
-## Daily researcher instructions
+## Manual researcher instructions
 
 1. Read this file and the existing ledger at `data/daily_quotes.json`. Fetch the
    latest main and inspect any open `automation/daily-quotes` PR before editing.
@@ -66,8 +62,8 @@ quote-addition pipeline is automatically merged. Credits remain anonymous.
     `tq-maintainers@users.noreply.github.com` for new commits. Set this only in the
     temporary clone. Do not include the owner's name, email, filesystem paths,
     or personal repository links in distributed files or PR text. Keep commit
-    and PR text source-focused and neutral. The existing repo is private; do not
-    change its visibility, history, collaborators, permissions, or account.
+    and PR text source-focused and neutral. Do not
+    change repository visibility, history, collaborators, permissions, or account.
 11. Create/update **one** branch `automation/daily-quotes` and draft PR against
     main. Preserve existing unmerged proposals. Merge main into that branch if
     needed; never force-push over reviewer edits. If conflicts are uncertain,
@@ -115,8 +111,8 @@ then run `render` to update generated files. Mark ready and merge only when you
 want to accept the additions. Merging still does not publish a downloadable
 GitHub Release. A maintainer may separately request the manual Publish WoW Forever
 addon Action on main with the matching TOC version and publication confirmation.
-The daily automation is not authorized to invoke it. Private releases remain
-private; changing visibility or publishing elsewhere requires a separate request.
+The separate five-day release workflow may publish changed main content later.
+Changing repository visibility or publishing elsewhere requires a separate request.
 
 ## References
 

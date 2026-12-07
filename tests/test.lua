@@ -78,7 +78,10 @@ function UIDropDownMenu_CreateInfo() return {} end
 function UIDropDownMenu_AddButton(info) menu[#menu + 1] = info end
 DEFAULT_CHAT_FRAME = {AddMessage = function() end}
 SlashCmdList = {}
-local tradeJoined = false
+local tradeJoined, guild, party, raid = false, false, false, false
+function IsInGuild() return guild end
+function IsInGroup() return party or raid end
+function IsInRaid() return raid end
 function GetChannelList()
     if tradeJoined then return channelID, "General", false, 2, "Trade", false, 9, "Disabled", true end
     return channelID, "General", false
@@ -129,16 +132,16 @@ assert(tonumber(panel.minimum:GetText()) == 2 and tonumber(panel.maximum:GetText
 assert(panel.start.enabled and panel.stop.enabled)
 tradeJoined = true
 menu = {}; panel.channel.initialize(panel.channel, 1)
-assert(#menu == 2 and menu[2].text == "Trade") -- disabled channels excluded; fresh list
-menu[2].func()
+assert(#menu == 7 and menu[2].text == "Trade") -- disabled channels excluded; fresh list
+menu[1].func(); menu[2].func()
 panel.minimum:SetText("9"); panel.maximum:SetText("4")
 local beforeInvalid = jobs[#jobs]
 assert(panel.apply.scripts.OnClick() == false)
-assert(TrumpQuotesForeverDB.channel == "General" and TrumpQuotesForeverDB.minimum == 120)
+assert(TrumpQuotesForeverDB.channels[1] == "General" and TrumpQuotesForeverDB.minimum == 120)
 assert(jobs[#jobs] == beforeInvalid and not beforeInvalid.cancelled)
 panel.minimum:SetText("1.5"); panel.maximum:SetText("2.5")
 assert(panel.apply.scripts.OnClick())
-assert(TrumpQuotesForeverDB.channel == "Trade" and TrumpQuotesForeverDB.minimum == 90)
+assert(TrumpQuotesForeverDB.channels[1] == "Trade" and TrumpQuotesForeverDB.minimum == 90)
 assert(beforeInvalid.cancelled and jobs[#jobs].delay >= 90 and jobs[#jobs].delay <= 150)
 assert(panel.status:GetText():find("Trade %(joined%)"))
 -- Stop must work even while the fields contain invalid unsaved edits.
@@ -226,4 +229,52 @@ assert(not panel.start.enabled and panel.status:GetText():find("Blocked by clien
 reject = false
 events.handler(nil, "ADDON_LOADED", "TrumpQuotesForever")
 assert(#jobs == count) -- reload still stopped
+-- Multiple destinations use one quote and one cooldown, with fresh availability.
+assert(ns.Controller.Apply({"guild", "General", "party", "GUILD"}, 2, 3))
+assert(#TrumpQuotesForeverDB.channels == 3)
+guild, party, now = true, true, 400
+local beforeMulti = #sends
+command("post")
+assert(#sends == beforeMulti + 3)
+assert(sends[beforeMulti + 1][2] == "GUILD")
+assert(sends[beforeMulti + 2][2] == "CHANNEL" and sends[beforeMulti + 2][3] == "8")
+assert(sends[beforeMulti + 3][2] == "PARTY")
+assert(sends[beforeMulti + 1][1] == sends[beforeMulti + 3][1])
+command("post"); assert(#sends == beforeMulti + 3)
+guild, party, now = false, false, 461
+command("post"); assert(#sends == beforeMulti + 4 and sends[#sends][2] == "CHANNEL")
+assert(not ns.Controller.Apply({}, 2, 3))
+assert(not ns.Controller.Apply({"General", "bad|name"}, 2, 3))
+assert(#TrumpQuotesForeverDB.channels == 3) -- invalid edits are atomic
+-- Prepare fills one destination; built-in chat must clear any numbered target.
+guild = true
+command("prepare"); assert(drafts.kind == "GUILD" and drafts.target == 0)
+-- Saved channels survive reload and unavailable choices remain removable.
+events.handler(nil, "ADDON_LOADED", "TrumpQuotesForever")
+assert(#ns.Controller.GetState().channels == 3)
+panel:Hide(); command("settings")
+menu = {}; panel.channel.initialize(panel.channel, 1)
+local foundParty
+for _, entry in ipairs(menu) do
+    if entry.value == "Party" then foundParty = entry end
+end
+assert(foundParty and foundParty.checked() and foundParty.keepShownOnClick)
+-- Legacy single-channel settings migrate without changing the selected destination.
+TrumpQuotesForeverDB = {channel = "Trade", minimum = 120, maximum = 180}
+events.handler(nil, "ADDON_LOADED", "TrumpQuotesForever")
+assert(TrumpQuotesForeverDB.channels[1] == "Trade" and TrumpQuotesForeverDB.channel == nil)
+assert(ns.Controller.Apply({"Raid", "Say", "Yell"}, 2, 3))
+raid, now = true, 522
+beforeMulti = #sends
+command("post")
+assert(#sends == beforeMulti + 3 and sends[beforeMulti + 1][2] == "RAID")
+-- A blocked send stops the batch immediately, even after a successful destination.
+now = 583
+local realSend = C_ChatInfo.SendChatMessage
+C_ChatInfo.SendChatMessage = function(message, kind, language, target)
+    if kind == "SAY" then error("restricted") end
+    realSend(message, kind, language, target)
+end
+command("post")
+assert(#sends == beforeMulti + 4 and ns.Controller.GetState().blocked)
 print("PASS: quote selection, channel changes, cooldown, timers, AFK/instance skips, restrictions, prepare, settings validation and UI controls")

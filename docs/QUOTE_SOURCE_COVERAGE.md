@@ -1,6 +1,7 @@
 # Daily quote-source coverage
 
-The daily GitHub Action now checks multiple sources, not only Truth Social.
+The daily GitHub quote Action was retired on December 6, 2026. This document
+describes the retained source-parser utilities and their historical coverage.
 No paid X API, AI API, login credentials, browser-session export or bypass is used.
 
 ## Sources
@@ -52,9 +53,9 @@ failures. An inaccessible page is not counted as an article checked with no
 quotes. Public-X failures and publisher errors appear as coverage gaps; all
 sources failing causes the collector to fail. No source is bypassed when blocked.
 
-Quote-only automatic acceptance, anonymous packaging and five-day GitHub plus
-CurseForge publication remain as documented in SCHEDULED_UPDATES.md. Code changes
-and edits to existing quotes still cannot pass the quote-only merge gate.
+Automatic collection and quote-only merging are retired. Review packaging and
+the separate five-day GitHub release workflow remain as documented in
+SCHEDULED_UPDATES.md. No CurseForge publication is configured.
 
 ## Source references
 

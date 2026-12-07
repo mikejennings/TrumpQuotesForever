@@ -19,7 +19,7 @@ To publish an approved version, open **Actions → Publish WoW Forever addon →
 Run workflow**, choose **main**, enter the TOC version, and explicitly confirm
 publication. Tests and package checks run before a separate publishing job gets
 write permission. Existing release assets are not overwritten. Other branches,
-ordinary pushes, daily research, and PR merges do not trigger publication.
+ordinary pushes and PR merges do not trigger publication.
 The five-day workflow publishes automatically and the manual Action remains an
 optional override. Releases publish exclusively to GitHub; no CurseForge token
 or approval is required.
@@ -36,40 +36,42 @@ Restart the client if it was running, then enable the addon on character selecti
 Click the **TQ button beside the minimap**, or open **Settings → AddOns →
 Trump Quotes Forever**. You can also type `/tq` or `/tq settings` to open it.
 
-- Pick a channel from the list of channels you have joined. The list refreshes
-  whenever you open the picker; stored channel names follow zone changes.
+- Check one or more destinations: Guild, Party, Raid, Say, Yell, and joined
+  channels such as General or Trade. The picker stays open while you check items.
+  Saved channels remain listed after leaving so you can uncheck them.
 - Enter minimum and maximum minutes, from 1 to 1440. Decimals are allowed.
 - Click **Apply** or **Start timer** to save and begin waiting for a quote.
-  Changing the channel or interval while running starts a new wait.
+  Changing the channels or interval while running starts a new wait.
 - When the prompt appears near the top of the screen, click **Post quote** to
-  send directly to the selected channel, or **Skip**. Either starts a new wait.
+  attempt the same quote in every available selected channel, or **Skip**. Either starts a new wait.
 - **Stop timer** stops immediately, even if the fields contain invalid edits.
 - **Preview quote** shows a quote locally. **Prepare quote** uses your saved
-  destination and fills the chat editor so you can press Enter yourself.
+  first available destination and fills the chat editor so you can press Enter yourself.
 
 Closing the window discards unapplied edits. Opening settings never starts the
-timer or posts a quote. The status shows the saved channel, whether you have
-joined it, whether the timer is running or blocked by the client, and the time
+timer or posts a quote. The status shows the saved channels and their availability, whether the timer is running or blocked by the client, and the time
 remaining until the next check for a quote prompt.
 
 ## Commands
 
 - `/tq` or `/tq settings`: open settings.
 - `/tq preview`: show a random quote only to you.
-- `/tq post`: attempt one quote to the saved channel.
-- `/tq prepare`: fill the saved channel’s chat editor; review and press Enter yourself.
+- `/tq post`: attempt the same quote in every available saved channel.
+- `/tq prepare`: fill the first available saved channel’s chat editor; review and press Enter yourself.
 - `/tq start`: start the random timer for the **Post quote** prompt.
 - `/tq stop`: stop immediately.
 - `/tq interval 10 20`: set the random interval in minutes (1–1440).
-- `/tq channel General`: choose a joined channel by its exact base name, including
-  localized names on non-English clients. Use `/chatlist` to check names.
-- `/tq status`: show timer, channel, and interval settings.
+- `/tq channels Guild,General,Party`: replace the saved selections with a comma-separated
+  list. `/tq channel General` still selects just General. Use exact base names
+  (localized names for numbered channels); use `/chatlist` to check them.
+- `/tq status`: show timer, channels, and interval settings.
 
 Settings and the Start/Stop choice persist across login and `/reload`. An enabled
 timer begins a fresh random wait after loading. First-time installs stay off
 until you click Apply or Start timer.
-There is a 60-second cooldown between API send attempts. Timed prompts skip AFK,
-instances, and missing channels. The channel ID is looked up for every attempt so
+There is a 60-second cooldown between quote batches; all destinations share it. Timed prompts skip AFK,
+instances, and checks where no selected channel is available.
+Unavailable selections are skipped without preventing other selections from sending. The channel ID is looked up for every attempt so
 the addon follows General as you change zones. It never auto-joins channels.
 
 ## Client restrictions and current limits
@@ -87,19 +89,11 @@ Apply/Start/Stop, the timed Post quote and Skip buttons, `/tq post`, `/tq prepar
 and zone changes in the client. If the addon is marked out of date, compare
 its interface number with `/dump select(4, GetBuildInfo())`.
 
-## Daily quote updates and review
+## Manual quote updates and review
 
-GitHub Actions checks public X/Twitter posts, accessible Guardian and PBS news
-reports, Roll Call speech/interview/press transcripts, and original Truth Social
-posts daily. It extracts attributed text, excludes other speakers, and keeps
-source/context notes. No paid X API is used. Public web views and publisher access
-can be limited; each run reports its actual coverage. This is not a promise of
-capturing every remark or news outlet. The older Mac-based checker remains paused.
-
-Validated quote-only additions merge automatically after Python/Lua/LuaJIT,
-source-budget, duplicate, byte-length, privacy and append-only/generated-output
-checks. Existing quote edits, code changes and unrelated files are excluded.
-The collector keeps a PR audit trail and a test ZIP with checksum for 30 days.
+The daily quote-collection Action has been removed. Quotes are maintained manually;
+existing quotes and their source ledgers are preserved. Nothing fetches or merges
+new quotes on a schedule. Validation and review packaging still run for PRs.
 
 A separate Action publishes changed main content approximately every five days,
 using a versioned install ZIP, checksum and Forever metadata. Publication uses
@@ -141,7 +135,7 @@ the source ledger describes archive coverage and verification limits.
 Run `lua tests/test.lua` from this directory. The tests cover behavior under mocked
 APIs, not actual permissions or delivery inside the game.
 
-API references checked October 28, 2026:
+API references (multi-channel changes also need live Forever testing):
 
 - [Forever client API notes and tested interface number](https://github.com/xIGBClutchIx/ForeverPlusPlus/blob/main/docs/forever-api.md)
 - [Forever generated chat API](https://github.com/Gethe/wow-ui-source/blob/forever/Interface/AddOns/Blizzard_APIDocumentationGenerated/ChatInfoDocumentation.lua)
