@@ -1,4 +1,4 @@
-# All 1,086 entries — Trump Quotes Forever 0.8.7
+# All 1,086 entries — Trump Quotes Forever 0.8.10
 
 Every chat message adds `- Donald Trump`. The pool includes complete statements, short excerpts, and nickname fragments.
 
